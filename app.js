@@ -1,7 +1,9 @@
 const ALLERGENS = ["milk", "egg", "peanut", "tree nut", "wheat", "soy", "fish", "shellfish", "sesame"];
 const KEY = "recallradar-profile";
 const TERMINAL = new Set(["Terminated", "Completed"]);
+const PAGE = window.innerWidth < 640 ? 2 : 10;
 let rows = [];
+let visible = PAGE;
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => (
@@ -53,13 +55,14 @@ function renderResults() {
     return true;
   });
   $("count").textContent = `${filtered.length} recall${filtered.length === 1 ? "" : "s"} found`;
-  $("results").innerHTML = filtered.slice(0, 100).map((r) => `<tr>
-    <td class="date">${esc(r.recall_initiation_date)}</td>
+  $("results").innerHTML = filtered.slice(0, visible).map((r) => `<tr>
+    <td class="date"><svg class="rr-ico" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="2.5" width="9" height="8" rx="1"/><path d="M1.5 5h9"/></svg>${esc(r.recall_initiation_date)}</td>
     <td>${esc(r.product_description.slice(0, 110))}${r.product_description.length > 110 ? "…" : ""}</td>
     <td>${esc(r.recalling_firm.slice(0, 40))}</td>
     <td>${esc(r.allergens || "—")}</td>
     <td>${esc(r.state || "—")}</td></tr>`).join("") ||
     `<tr><td colspan="5" class="empty">No recalls match those filters.</td></tr>`;
+  $("more").hidden = filtered.length <= visible;
 }
 
 function renderAlerts() {
@@ -73,18 +76,7 @@ function renderAlerts() {
     <p class="meta">Recalled by ${esc(r.recalling_firm)} · ${esc(r.reason_for_recall.slice(0, 180))}</p>
     <p class="meta">Recall ${esc(r.recall_number)} · ${esc(r.distribution_pattern)}</p>
   </article>`).join("") ||
-    `<p class="empty">No current matches. Add allergens in <a href="#" data-tab="profile">your profile</a>.</p>`;
-  document.querySelectorAll("[data-tab]").forEach((el) => el.addEventListener("click", showTab));
-}
-
-function showTab(event) {
-  event.preventDefault();
-  const tab = event.currentTarget.dataset.tab;
-  ["search", "profile", "alerts"].forEach((name) => {
-    const section = $("tab-" + name);
-    if (section) section.hidden = name !== tab;
-  });
-  if (tab === "alerts") renderAlerts();
+    `<p class="empty">No current matches. Add allergens in <a href="#profile">your profile</a>.</p>`;
 }
 
 async function init() {
@@ -92,15 +84,16 @@ async function init() {
   $("allergen").innerHTML = `<option value="">Any allergen</option>` +
     ALLERGENS.map((a) => `<option value="${a}">${a.replace(/\b\w/g, (c) => c.toUpperCase())}</option>`).join("");
   $("p-allergens").innerHTML = ALLERGENS.map((a) => `<label class="check">
-    <input type="checkbox" value="${a}" ${profile.allergens.includes(a) ? "checked" : ""}> ${a.replace(/\b\w/g, (c) => c.toUpperCase())}
+    <span>${a.replace(/\b\w/g, (c) => c.toUpperCase())}</span>
+    <input type="checkbox" value="${a}" ${profile.allergens.includes(a) ? "checked" : ""}>
   </label>`).join("");
   $("p-name").value = profile.name;
   $("p-keywords").value = profile.keywords.join(", ");
   $("p-state").value = profile.state;
   $("p-save").addEventListener("click", saveProfile);
-  $("filters").addEventListener("submit", (e) => { e.preventDefault(); renderResults(); });
-  ["q", "allergen", "state"].forEach((id) => $(id).addEventListener("input", renderResults));
-  document.querySelectorAll("[data-tab]").forEach((el) => el.addEventListener("click", showTab));
+  $("filters").addEventListener("submit", (e) => { e.preventDefault(); visible = PAGE; renderResults(); });
+  ["q", "allergen", "state"].forEach((id) => $(id).addEventListener("input", () => { visible = PAGE; renderResults(); }));
+  $("more").addEventListener("click", () => { visible += PAGE; renderResults(); });
   try {
     const response = await fetch("data.json");
     rows = await response.json();

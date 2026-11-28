@@ -1,79 +1,179 @@
 <!doctype html>
-<html lang="en">
+<!-- type: software · deal: collage hero, nav-mega, close-word, footer-columns, dark-band, solid buttons, mark stack
+     moment: counter-rolls in the proof figures section; the live recall table and matched alerts are the visuals. -->
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RecallRadar — live demo</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RecallRadar: food recall alerts for undeclared allergens</title>
+<meta name="description" content="Search real FDA food recall records and see which undeclared allergens match your profile.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RecallRadar: food recall alerts for undeclared allergens">
+<meta property="og:description" content="Search 1,000 real FDA recall records and get alerts for your allergens.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#eef0f3">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 </head>
 <body>
-  <header class="site">
-    <a class="brand" href="#"><span class="dot"></span> RecallRadar</a>
-    <nav>
-      <a href="#" data-tab="search">Search</a>
-      <a href="#" data-tab="profile">Your profile</a>
-      <a href="#" data-tab="alerts">Your alerts</a>
-      <a class="gh" href="https://github.com/edonado2/recallradar">GitHub</a>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>RecallRadar</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#recalls">Recalls <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu"><div class="wrap grid">
+          <div class="menu-col span-3"><p class="t-label">Search</p><a href="#recalls">Recall records<span>Filter 1,000 FDA records</span></a><a href="#recalls">By allergen<span>One of nine major allergens</span></a></div>
+          <div class="menu-col span-3"><p class="t-label">Stay safe</p><a href="#profile">Your profile<span>Saved in your browser</span></a><a href="#alerts">Your alerts<span>Matches against current recalls</span></a></div>
+          <a class="menu-card span-3 start-10" href="#alerts"><div class="panel"><div class="rr-sample" aria-hidden="true"><span class="badge">Class I</span><b>H-1259-2026</b><span>Undeclared sesame</span></div></div><span class="t-card">Real example</span><span class="t-small muted">Glutinous rice balls, recalled in 2026.</span></a>
+        </div></div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#profile">Profile</a></div>
+      <div class="nav__item"><a class="nav__link" href="#alerts">Alerts</a></div>
+      <div class="nav__item"><a class="nav__link" href="https://github.com/edonado2/recallradar">GitHub</a></div>
     </nav>
-  </header>
+    <div class="nav__actions"><a class="btn btn--primary" href="#profile">Set your allergens<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
 
-  <main>
-    <section class="hero" id="tab-search">
-      <p class="eyebrow">LIVE DEMO · FOOD SAFETY AFTER THE RECEIPT</p>
-      <h1>You bought it. Then it was recalled.</h1>
-      <p class="lede">Undeclared allergens cause more US food recalls than any other hazard. Search 1,000 real FDA enforcement records, or set your allergens and see what you may have bought.</p>
-    </section>
+<main id="top">
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero-notice">1,000 real FDA recall records in this demo</p>
+        <h1 id="hero-h">Food recall alerts for undeclared allergens</h1>
+        <p class="t-lead">Undeclared allergens cause more US food recalls than any other hazard. Search the records, or save your allergens and see which recalled products match you.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#recalls">Search recalls<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#profile">Set your allergens</a>
+        </div>
+      </div>
+      <div class="hero__art span-6 start-7" role="img" aria-label="A real FDA recall card: H-1259-2026, glutinous rice balls, undeclared sesame, class I">
+        <div class="ly-piece ly-piece--main rr-window" aria-hidden="true">
+          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>openFDA · food enforcement</span></div>
+          <div class="rr-window__body">
+            <p class="t-label">Selected recall</p>
+            <p class="rr-window__title">H-1259-2026</p>
+            <p class="rr-product">Glutinous Rice Balls</p>
+            <div class="rr-tags"><span class="badge">Class I</span><span class="chip">Undeclared sesame</span><span class="chip">2026</span></div>
+            <dl class="rr-detail"><div><dt>Reason</dt><dd>Sesame not declared on the label.</dd></div><div><dt>Status</dt><dd>Ongoing</dd></div></dl>
+            <p class="rr-foot">1,000 records loaded · 8 alerts with all nine allergens</p>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
 
-    <section class="panel">
-      <h2>Search recalls</h2>
-      <form class="filters" id="filters">
-        <input type="search" id="q" placeholder="Product or company, e.g. sesame, bakery">
-        <select id="allergen"><option value="">Any allergen</option></select>
-        <input class="state" id="state" placeholder="State" maxlength="2">
-        <button type="submit">Search</button>
+  <section class="section proof" id="facts" style="--h: 1" aria-labelledby="facts-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="facts-h">The scale of undeclared allergen recalls.</h2></div>
+      <div class="grid rr-stats" data-moment="counter-rolls">
+        <div class="span-4"><p class="t-stat">6,405</p><p class="t-small muted">Allergen recall records in FDA enforcement data</p></div>
+        <div class="span-4"><p class="t-stat">9</p><p class="t-small muted">Major allergens covered by this demo</p></div>
+        <div class="span-4"><p class="t-stat">1,000</p><p class="t-small muted">Real records loaded into the search</p></div>
+      </div>
+      <div class="rr-bars" role="img" aria-label="Allergens named in the 1,000 loaded recall records: milk 184, wheat 120, soy 100, tree nut 95, peanut 87, egg 58, fish 44, shellfish 26, sesame 23">
+        <div><span>Milk · 184</span><i style="--w: 100%"></i></div>
+        <div><span>Wheat · 120</span><i style="--w: 65%"></i></div>
+        <div><span>Soy · 100</span><i style="--w: 54%"></i></div>
+        <div><span>Tree nut · 95</span><i style="--w: 52%"></i></div>
+        <div><span>Peanut · 87</span><i style="--w: 47%"></i></div>
+        <div><span>Egg · 58</span><i style="--w: 32%"></i></div>
+        <div><span>Fish · 44</span><i style="--w: 24%"></i></div>
+        <div><span>Shellfish · 26</span><i style="--w: 14%"></i></div>
+        <div><span>Sesame · 23</span><i style="--w: 13%"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark-band g2m" id="recalls" style="--h: 2" aria-labelledby="recalls-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="recalls-h">Recall records. <span class="muted">Search what the FDA actually published.</span></h2></div>
+      <form class="filters grid" id="filters">
+        <div class="field span-5"><label for="q">Product or company</label><input id="q" type="search" placeholder="sesame, bakery" autocomplete="off"></div>
+        <div class="field span-4"><label for="allergen">Allergen</label><select id="allergen"><option value="">Any allergen</option></select></div>
+        <div class="field field--state span-3"><label for="state">State</label><input id="state" type="text" maxlength="2" placeholder="TX" autocomplete="off"></div>
+        <button type="submit" class="btn btn--primary span-12">Search recalls<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
       </form>
-      <p class="count" id="count">Loading…</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Date</th><th>Product</th><th>Company</th><th>Allergens</th><th>State</th></tr></thead>
-          <tbody id="results"></tbody>
-        </table>
-      </div>
-    </section>
+      <p class="count" id="count" role="status">Loading…</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Date</th><th scope="col">Product</th><th scope="col">Company</th><th scope="col">Allergens</th><th scope="col">State</th></tr></thead>
+        <tbody id="results"></tbody>
+      </table></div>
+      <button id="more" type="button" class="btn btn--secondary" hidden>Show more recalls</button>
+    </div>
+  </section>
 
-    <section class="panel narrow" id="tab-profile" hidden>
-      <h2>What are you allergic to?</h2>
-      <p class="sub">Saved in your browser only. Nothing is sent anywhere.</p>
-      <div class="stack">
-        <label>Name <input id="p-name" value="My profile"></label>
-        <fieldset>
-          <legend>Major allergens</legend>
-          <div class="checks" id="p-allergens"></div>
-        </fieldset>
-        <label>Brand keywords <input id="p-keywords" placeholder="winco, manna, parabien"></label>
-        <label>State <input id="p-state" maxlength="2" placeholder="TX"></label>
-        <button id="p-save" type="button">Save profile</button>
-      </div>
-      <p class="notice" id="p-saved" hidden>Profile saved.</p>
-    </section>
+  <section class="section" id="profile" style="--h: 1" aria-labelledby="profile-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="profile-h">Your allergen profile. <span class="muted">Nothing leaves your browser.</span></h2></div>
+      <form class="stack" id="profile-form">
+        <div class="field"><label for="p-name">Name</label><input id="p-name" type="text" autocomplete="name"></div>
+        <fieldset><legend>Major allergens</legend><div class="checks" id="p-allergens"></div></fieldset>
+        <div class="field"><label for="p-keywords">Brand keywords</label><input id="p-keywords" type="text" placeholder="winco, manna, parabien"></div>
+        <div class="field field--state"><label for="p-state">State</label><input id="p-state" type="text" maxlength="2" placeholder="TX"></div>
+        <button id="p-save" type="button" class="btn btn--primary">Save profile<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+      </form>
+      <p class="notice" id="p-saved" role="status" hidden>Profile saved.</p>
+    </div>
+  </section>
 
-    <section class="panel" id="tab-alerts" hidden>
-      <div class="row-head">
-        <div><h2>Your alerts</h2><p class="sub" id="a-summary"></p></div>
-        <a class="button ghost" href="#" data-tab="profile">Edit profile</a>
+  <section class="section" id="alerts" style="--h: 1" aria-labelledby="alerts-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="alerts-h">Your alerts. <span class="muted">Recalls that match your allergens, right now.</span></h2></div>
+      <p class="t-lead" id="a-summary"></p>
+      <div class="rr-guide" role="img" aria-label="How matching works: save your allergens, read the recall reason, see current matches">
+        <div><span class="step">01</span><b>Save your allergens</b><span>Stored only in this browser.</span></div>
+        <div><span class="step">02</span><b>Read the recall reason</b><span>Looking for undeclared allergens.</span></div>
+        <div><span class="step">03</span><b>See current matches</b><span>Only ongoing recalls are shown.</span></div>
       </div>
-      <div id="a-list"></div>
-      <details class="cli">
-        <summary>About this demo</summary>
-        <pre>This is a static snapshot of 1,000 openFDA food enforcement records with the same matching rules as the Python service. It does not ingest new recalls or send email. Full source: github.com/edonado2/recallradar</pre>
-      </details>
-    </section>
-  </main>
+      <div class="rr-example" role="img" aria-label="Example alert: H-1259-2026, glutinous rice balls, undeclared sesame, class I">
+        <span class="badge">Class I</span>
+        <b>Glutinous Rice Balls · H-1259-2026</b>
+        <span>Undeclared sesame · Ongoing · 2026</span>
+      </div>
+      <div id="a-list" class="rr-alerts"></div>
+    </div>
+  </section>
+</main>
 
-  <footer>
-    Data: <a href="https://open.fda.gov/apis/food/enforcement/">openFDA food enforcement</a>.
-    This is a safety aid, not medical advice — always check the official recall notice.
-  </footer>
-  <script src="app.js"></script>
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split"><div><h2 id="close-h">Every recall that matches your allergens, in one place.</h2><p class="t-lead">Open data, plain language, no account.</p></div><a class="btn btn--primary" href="#profile">Set your allergens<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+      <p class="close__word" aria-hidden="true">RecallRadar</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4"><a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>RecallRadar</a><p class="footer__lede">Undeclared allergen alerts from openFDA food enforcement data. A safety aid, not medical advice.</p></div>
+        <div class="span-3 footer__col"><h3>Explore</h3><ul><li><a href="#recalls">Recalls</a></li><li><a href="#profile">Profile</a></li><li><a href="#alerts">Alerts</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Source</h3><ul><li><a href="https://open.fda.gov/apis/food/enforcement/">openFDA</a></li><li><a href="https://github.com/edonado2/recallradar">GitHub</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>&copy; 2026 RecallRadar</span><span>Data: U.S. Food and Drug Administration.</span></div>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
 </body>
 </html>
