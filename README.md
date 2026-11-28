@@ -2,6 +2,8 @@
 
 **You check the label in the store. The recall arrives after you get home.**
 
+**[Try the live demo](https://edonado2.github.io/recallradar/)** — static snapshot with search, allergen filters and a profile saved in your browser. The full Python service below handles ingestion and digests.
+
 ## The problem
 
 Undeclared allergens are the leading cause of US food recalls. The FDA's public enforcement database holds **29,634 recall records**, and **6,405** of them cite an undeclared allergen. But a recall is only useful if it reaches the person who bought the product — and today, it mostly doesn't. Searching a government database is something you have to remember to do.
