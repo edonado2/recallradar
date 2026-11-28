@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}RecallRadar — search recalls{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">FOOD SAFETY, AFTER THE RECEIPT</p>
+  <h1>You bought it. Then it was recalled.</h1>
+  <p class="lede">Undeclared allergens cause more US food recalls than any other hazard. Labels are checked in the store; recalls arrive later. Search 29,000+ FDA enforcement records, or set your allergens and get a digest of what you may have bought.</p>
+  <div class="cta"><a class="button" href="/profile">Set your allergens</a><a class="button ghost" href="/alerts">See your alerts</a></div>
+</section>
+
+<section class="panel">
+  <h2>Search recalls</h2>
+  <form class="filters" method="get" action="/">
+    <input type="search" name="q" value="{{ q }}" placeholder="Product or company, e.g. sesame, bakery">
+    <select name="allergen">
+      <option value="">Any allergen</option>
+      {% for a in allergens %}<option value="{{ a }}" {% if allergen == a %}selected{% endif %}>{{ a|title }}</option>{% endfor %}
+    </select>
+    <input class="state" type="text" name="state" value="{{ state }}" placeholder="State" maxlength="2">
+    <button type="submit">Search</button>
+  </form>
+  <p class="count">{{ total }} recall{{ '' if total == 1 else 's' }} found</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Date</th><th>Product</th><th>Company</th><th>Allergens</th><th>State</th></tr></thead>
+    <tbody>
+      {% for r in recalls %}
+      <tr>
+        <td class="date">{{ r.recall_initiation_date }}</td>
+        <td>{{ r.product_description[:110] }}{% if r.product_description|length > 110 %}…{% endif %}</td>
+        <td>{{ r.recalling_firm[:40] }}</td>
+        <td>{{ r.allergens or '—' }}</td>
+        <td>{{ r.state or '—' }}</td>
+      </tr>
+      {% else %}<tr><td colspan="5" class="empty">No recalls match those filters.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endblock %}

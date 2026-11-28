@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Your profile — RecallRadar{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h2>What are you allergic to?</h2>
+  <p class="sub">Saved locally. You can change it any time. Brand keywords and state narrow the matches.</p>
+  {% if saved %}<p class="notice">Profile saved.</p>{% endif %}
+  <form method="post" action="/profile" class="stack">
+    <label>Name <input name="name" value="{{ profile.name if profile else 'My profile' }}"></label>
+    <fieldset>
+      <legend>Major allergens</legend>
+      <div class="checks">
+      {% for a in allergens %}
+        <label class="check"><input type="checkbox" name="allergens" value="{{ a }}" {% if profile and a in profile.allergens %}checked{% endif %}> {{ a|title }}</label>
+      {% endfor %}
+      </div>
+    </fieldset>
+    <label>Brand keywords <input name="keywords" value="{{ profile.keywords|join(', ') if profile else '' }}" placeholder="winco, manna, parabien"></label>
+    <label>State <input name="state" maxlength="2" value="{{ profile.state if profile else '' }}" placeholder="TX"></label>
+    <label>Email for digest <input type="email" name="email" value="{{ profile.email if profile else '' }}" placeholder="you@example.com"></label>
+    <button type="submit">Save profile</button>
+  </form>
+</section>
+{% endblock %}

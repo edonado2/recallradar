@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Your alerts — RecallRadar{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="row-head">
+    <div><h2>Your alerts</h2><p class="sub">{{ profile.name }} · {{ alerts|length }} matching recall{{ '' if alerts|length == 1 else 's' }}</p></div>
+    <a class="button ghost" href="/profile">Edit profile</a>
+  </div>
+  {% for r in alerts %}
+  <article class="alert">
+    <div class="alert-top"><span class="badge">{{ r.classification or 'Unclassified' }}</span><span class="date">{{ r.recall_initiation_date }}</span></div>
+    <h3>{{ r.product_description }}</h3>
+    <p class="why">{{ r.why }}</p>
+    <p class="meta">Recalled by {{ r.recalling_firm }} · {{ r.reason_for_recall[:180] }}</p>
+    <p class="meta">Recall {{ r.recall_number }} · {{ r.distribution_pattern }}</p>
+  </article>
+  {% else %}
+  <p class="empty">No current matches. Add more allergens or remove restrictive keywords in <a href="/profile">your profile</a>.</p>
+  {% endfor %}
+  <details class="cli">
+    <summary>Command line digest</summary>
+    <pre>python -m recallradar.digest --profile demo</pre>
+  </details>
+</section>
+{% endblock %}
