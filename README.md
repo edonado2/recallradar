@@ -1,7 +1,5 @@
 # RecallRadar
 
-[![CI](https://github.com/edonado2/recallradar/actions/workflows/ci.yml/badge.svg)](https://github.com/edonado2/recallradar/actions/workflows/ci.yml)
-
 **You check the label in the store. The recall arrives after you get home.**
 
 ## The problem
