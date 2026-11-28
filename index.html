@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RecallRadar — live demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <a class="brand" href="#"><span class="dot"></span> RecallRadar</a>
+    <nav>
+      <a href="#" data-tab="search">Search</a>
+      <a href="#" data-tab="profile">Your profile</a>
+      <a href="#" data-tab="alerts">Your alerts</a>
+      <a class="gh" href="https://github.com/edonado2/recallradar">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="tab-search">
+      <p class="eyebrow">LIVE DEMO · FOOD SAFETY AFTER THE RECEIPT</p>
+      <h1>You bought it. Then it was recalled.</h1>
+      <p class="lede">Undeclared allergens cause more US food recalls than any other hazard. Search 1,000 real FDA enforcement records, or set your allergens and see what you may have bought.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Search recalls</h2>
+      <form class="filters" id="filters">
+        <input type="search" id="q" placeholder="Product or company, e.g. sesame, bakery">
+        <select id="allergen"><option value="">Any allergen</option></select>
+        <input class="state" id="state" placeholder="State" maxlength="2">
+        <button type="submit">Search</button>
+      </form>
+      <p class="count" id="count">Loading…</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Product</th><th>Company</th><th>Allergens</th><th>State</th></tr></thead>
+          <tbody id="results"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel narrow" id="tab-profile" hidden>
+      <h2>What are you allergic to?</h2>
+      <p class="sub">Saved in your browser only. Nothing is sent anywhere.</p>
+      <div class="stack">
+        <label>Name <input id="p-name" value="My profile"></label>
+        <fieldset>
+          <legend>Major allergens</legend>
+          <div class="checks" id="p-allergens"></div>
+        </fieldset>
+        <label>Brand keywords <input id="p-keywords" placeholder="winco, manna, parabien"></label>
+        <label>State <input id="p-state" maxlength="2" placeholder="TX"></label>
+        <button id="p-save" type="button">Save profile</button>
+      </div>
+      <p class="notice" id="p-saved" hidden>Profile saved.</p>
+    </section>
+
+    <section class="panel" id="tab-alerts" hidden>
+      <div class="row-head">
+        <div><h2>Your alerts</h2><p class="sub" id="a-summary"></p></div>
+        <a class="button ghost" href="#" data-tab="profile">Edit profile</a>
+      </div>
+      <div id="a-list"></div>
+      <details class="cli">
+        <summary>About this demo</summary>
+        <pre>This is a static snapshot of 1,000 openFDA food enforcement records with the same matching rules as the Python service. It does not ingest new recalls or send email. Full source: github.com/edonado2/recallradar</pre>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    Data: <a href="https://open.fda.gov/apis/food/enforcement/">openFDA food enforcement</a>.
+    This is a safety aid, not medical advice — always check the official recall notice.
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
